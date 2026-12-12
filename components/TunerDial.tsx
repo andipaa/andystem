@@ -14,14 +14,14 @@ interface Props {
 }
 
 const STATUS_STYLE: Record<TuneStatus, { label: string; pill: string }> = {
-  pas: { label: "PAS ✓", pill: "bg-emerald-400 text-emerald-950" },
-  dekat: { label: "Hampir pas", pill: "bg-amber-300 text-amber-950" },
-  kendor: { label: "KENDOR — kencengin ↓", pill: "bg-rose-400 text-rose-950" },
+  pas: { label: "PAS ✓", pill: "bg-[#0d946e] text-white" },
+  dekat: { label: "Hampir pas", pill: "bg-[#fef3c7] text-[#92400e]" },
+  kendor: { label: "KENDOR — kencengin ↓", pill: "bg-[#ffe4e6] text-[#9f1239]" },
   kencengan: {
     label: "KEKENCENGAN — kendorin ↑",
-    pill: "bg-sky-300 text-sky-950",
+    pill: "bg-[#d1fae5] text-[#065f46]",
   },
-  diam: { label: "Petik senar...", pill: "bg-white/20 text-white/80" },
+  diam: { label: "Petik senar...", pill: "bg-[#e8eeeb] text-[#64736c]" },
 };
 
 export default function TunerDial({
@@ -115,99 +115,54 @@ export default function TunerDial({
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, []);
-  const angle = (disp / 50) * 45;
-
   const isPas = status === "pas";
+  const pct = 50 + disp; // -50..+50 cents -> 0..100%
 
   return (
-    <div className="w-full rounded-3xl border border-white/15 bg-white/10 p-6 text-center shadow-xl shadow-fuchsia-950/30 backdrop-blur">
-      <div className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
-        Target
+    <section aria-label="Penunjuk nada" className="mx-auto w-full max-w-md text-center">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <div className="text-7xl font-extrabold leading-none tracking-tight text-[#141e1a] sm:text-8xl">
+          {targetName}
+        </div>
+        <div
+          className={`inline-flex min-h-9 min-w-36 items-center justify-center rounded-full px-4 py-1.5 text-sm font-extrabold uppercase tracking-wide ${STATUS_STYLE[status].pill}`}
+          role="status"
+        >
+          {STATUS_STYLE[status].label}
+        </div>
       </div>
-      <div className="bg-gradient-to-r from-amber-200 via-fuchsia-300 to-cyan-200 bg-clip-text text-7xl font-black text-transparent drop-shadow">
-        {targetName}
-      </div>
-      <div className="mt-1 text-sm text-white/70">
-        {targetFreq.toFixed(2)} Hz
+      <div className="mt-3 font-mono text-sm font-semibold tabular-nums text-[#64736c]">
+        target {targetFreq.toFixed(2)} Hz
         {hasSignal && (
-          <span className="ml-2 font-semibold text-white">
-            → {detected!.toFixed(1)} Hz ({disp >= 0 ? "+" : ""}
+          <span className="text-[#141e1a]">
+            {" "}→ {detected!.toFixed(1)} Hz ({disp >= 0 ? "+" : ""}
             {disp.toFixed(0)}¢)
           </span>
         )}
       </div>
 
-      {/* Jarum */}
-      <svg viewBox="0 0 200 112" className="mx-auto mt-4 w-full max-w-xs">
-        <defs>
-          <linearGradient id="dialGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#fb7185" />
-            <stop offset="35%" stopColor="#fcd34d" />
-            <stop offset="50%" stopColor="#34d399" />
-            <stop offset="65%" stopColor="#fcd34d" />
-            <stop offset="100%" stopColor="#38bdf8" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M 20 100 A 80 80 0 0 1 180 100"
-          fill="none"
-          stroke="url(#dialGrad)"
-          strokeWidth="12"
-          strokeLinecap="round"
-          opacity="0.9"
-        />
-        <line
-          x1="100"
-          y1="100"
-          x2={100 + 70 * Math.sin((angle * Math.PI) / 180)}
-          y2={100 - 70 * Math.cos((angle * Math.PI) / 180)}
-          stroke={isPas ? "#34d399" : "#ffffff"}
-          strokeWidth="4"
-          strokeLinecap="round"
-          style={{
-            filter: isPas
-              ? "drop-shadow(0 0 6px #34d399)"
-              : "drop-shadow(0 0 4px rgba(255,255,255,.7))",
-          }}
-        />
-        <circle cx="100" cy="100" r="7" fill="#fff" />
-        <circle cx="100" cy="100" r="3" fill="#7c3aed" />
-        <text x="18" y="110" fill="rgba(255,255,255,.6)" fontSize="10">
-          -50
-        </text>
-        <text x="172" y="110" fill="rgba(255,255,255,.6)" fontSize="10">
-          +50
-        </text>
-      </svg>
-
-      {/* Bar cents (mengikuti jarum yang sudah halus) */}
-      <div className="relative mx-auto mt-2 h-2.5 w-full max-w-xs overflow-hidden rounded-full bg-black/40">
-        <div className="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-white/70" />
+      {/* Bar cents tipis */}
+      <div className="relative mt-6 h-2 w-full rounded-full bg-[#dce5e0]">
+        <div className="absolute left-[44%] right-[44%] top-0 h-full rounded-full bg-[#0d946e]/35" />
+        <div className="absolute left-1/2 top-1/2 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 bg-[#141e1a]/50" />
         <div
-          className={`h-full rounded-full ${
-            isPas
-              ? "bg-emerald-300"
-              : Math.abs(disp) <= 25
-                ? "bg-amber-300"
-                : "bg-rose-400"
+          className={`absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_3px_10px_rgba(20,30,26,.25)] ${
+            isPas ? "bg-[#0d946e]" : Math.abs(disp) <= 25 ? "bg-[#d97706]" : "bg-[#e11d48]"
           }`}
-          style={{
-            width: `${Math.abs(disp)}%`,
-            marginLeft: disp < 0 ? `${50 - Math.abs(disp)}%` : "50%",
-          }}
+          style={{ left: `${Math.max(0, Math.min(100, pct))}%` }}
         />
       </div>
-
-      <div
-        className={`mx-auto mt-4 inline-block rounded-full px-5 py-1.5 text-base font-bold shadow ${STATUS_STYLE[status].pill}`}
-      >
-        {STATUS_STYLE[status].label}
+      <div className="mt-2.5 grid grid-cols-3 font-mono text-[11px] font-semibold tabular-nums text-[#94a39b]">
+        <span className="text-left">-50¢ kendor</span>
+        <span className="text-center">0</span>
+        <span className="text-right">+50¢ kenceng</span>
       </div>
+
       {locked && (
-        <div className="mx-auto mt-2 w-fit animate-pulse rounded-full bg-emerald-400 px-5 py-1.5 text-sm font-black text-emerald-950 shadow-lg shadow-emerald-400/40">
+        <div className="mx-auto mt-3 w-fit animate-pulse rounded-full bg-[#141e1a] px-5 py-1.5 font-mono text-xs font-bold text-[#6ee7b7]">
           ✓ Terkunci — stem sudah pas, abaikan sisa gema
         </div>
       )}
-    </div>
+    </section>
   );
 }

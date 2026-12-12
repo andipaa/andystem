@@ -1,13 +1,13 @@
 {
-  "name": "andystem",
-  "short_name": "andystem",
-  "description": "andystem — tuner gitar, bass, ukulele berbasis web. Bisa offline.",
+  "name": "guitartuno",
+  "short_name": "guitartuno",
+  "description": "guitartuno — tuner gitar, bass, ukulele berbasis web. Bisa offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1e1b4b",
-  "theme_color": "#7c3aed",
+  "background_color": "#f6f8f7",
+  "theme_color": "#0d946e",
   "icons": [
     {
       "src": "icon.svg",

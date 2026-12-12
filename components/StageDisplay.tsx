@@ -12,8 +12,7 @@ interface Props {
 const SEGS = 21;
 const MID = 10;
 
-/* Layar LED gaya panggung konser: frekuensi presisi + cents + bar segmen.
-   Marquee berjalan saat standby, angka menyala saat mendengarkan. */
+/* Layar status: frekuensi presisi + cents + bar segmen saat ada sinyal. */
 export default function StageDisplay({
   detected,
   targetFreq,
@@ -26,19 +25,19 @@ export default function StageDisplay({
   const lit = Math.round((Math.abs(clamped) / 50) * MID);
   const segColor =
     Math.abs(clamped) <= 5
-      ? "#34d399"
+      ? "#0d946e"
       : Math.abs(clamped) <= 25
-        ? "#fcd34d"
-        : "#fb7185";
+        ? "#d97706"
+        : "#e11d48";
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-emerald-300/20 bg-black/70 shadow-[0_0_30px_rgba(52,211,153,0.12)]">
+    <div className="relative overflow-hidden rounded-2xl border border-[#dfe7e2] bg-white/80 shadow-[0_4px_18px_rgba(20,30,26,.06)]">
       {/* Baris status */}
-      <div className="flex items-center justify-between border-b border-white/10 px-3 py-1.5 text-[11px] font-bold tracking-widest">
-        <span className="flex items-center gap-1.5 text-white/70">
+      <div className="flex items-center justify-between border-b border-[#e4ebe7] px-3 py-2 font-mono text-[11px] font-bold tracking-widest">
+        <span className="flex items-center gap-1.5 text-[#64736c]">
           <span
             className={`inline-block h-2 w-2 rounded-full ${
-              isListening ? "anim-livedot bg-red-500" : "bg-white/25"
+              isListening ? "anim-livedot bg-red-500" : "bg-[#cbd5d0]"
             }`}
             style={
               isListening
@@ -47,12 +46,12 @@ export default function StageDisplay({
             }
           />
           {isListening ? (
-            <span className="text-red-300">● LIVE</span>
+            <span className="text-red-600">● LIVE</span>
           ) : (
-            <span className="text-white/40">STANDBY</span>
+            <span className="text-[#94a39b]">STANDBY</span>
           )}
         </span>
-        <span className="rounded bg-white/10 px-2 py-0.5 text-amber-200">
+        <span className="rounded-full bg-[#d1fae5] px-2.5 py-0.5 text-[#065f46]">
           TARGET {targetName}
         </span>
       </div>
@@ -61,15 +60,14 @@ export default function StageDisplay({
       {hasSignal ? (
         <div className="relative px-4 py-3 text-center">
           <div
-            className="font-mono text-5xl font-black tabular-nums text-emerald-300"
-            style={{ textShadow: "0 0 12px rgba(52,211,153,.8)" }}
+            className="font-display text-6xl font-extrabold tabular-nums text-[#141e1a]"
           >
             {detected!.toFixed(1)}
-            <span className="text-xl text-emerald-300/70"> Hz</span>
+            <span className="font-mono text-lg text-[#64736c]"> Hz</span>
           </div>
           <div
             className="mt-1 font-mono text-2xl font-bold tabular-nums"
-            style={{ color: segColor, textShadow: `0 0 10px ${segColor}` }}
+            style={{ color: segColor }}
           >
             {clamped >= 0 ? "+" : ""}
             {clamped.toFixed(0)}¢
@@ -88,8 +86,7 @@ export default function StageDisplay({
                   key={i}
                   className="h-4 w-2 rounded-[2px]"
                   style={{
-                    background: on ? segColor : "rgba(255,255,255,.08)",
-                    boxShadow: on ? `0 0 6px ${segColor}` : undefined,
+                    background: on ? segColor : "#e4ebe7",
                   }}
                 />
               );
@@ -97,17 +94,11 @@ export default function StageDisplay({
           </div>
         </div>
       ) : (
-        <div className="relative overflow-hidden whitespace-nowrap py-3">
-          <div className="anim-marquee inline-block font-mono text-sm font-bold tracking-[0.3em] text-fuchsia-300/80">
-            {"★ ANDYSTEM ★ STEM GITAR ★ PETIK SENAR ★ IKUTI JARUM SAMPAI PAS ".repeat(
-              3
-            )}
-          </div>
+        <div className="relative px-4 py-3 text-center font-mono text-sm font-bold tracking-widest text-[#94a39b]">
+          Petik senar untuk mulai
         </div>
       )}
 
-      {/* Scanlines */}
-      <div className="led-scan pointer-events-none absolute inset-0" />
     </div>
   );
 }

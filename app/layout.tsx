@@ -1,35 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Barlow_Condensed, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Barlow_Condensed({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+});
+
+const sans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "andystem",
+  title: "guitartuno — Tuner gitar online",
   description:
-    "andystem — tuner gitar berbasis web: petik senar, ikuti jarum sampai PAS. Gitar, bass, ukulele, chromatic. Bisa di-install (PWA).",
+    "guitartuno — tuner gitar berbasis web: petik senar, ikuti penunjuk sampai PAS. Gitar, bass, ukulele, chromatic. Bisa di-install (PWA).",
   manifest: "./manifest.json",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#7c3aed",
+  themeColor: "#f6f8f7",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#06030c]">
+      <body className="min-h-full flex flex-col bg-[#f6f8f7]">
         {children}
         <script
           dangerouslySetInnerHTML={{
